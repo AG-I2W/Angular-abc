@@ -1,0 +1,21 @@
+<h4>Home</h4>
+
+<article>
+  <header>Complete</header>
+  <app-todo-list
+    icon="check_box"
+    [list]="(done | async) ?? []"
+    (setTaskStatus)="setStatus($event, true)"
+  />
+</article>
+
+<!-- ***setTaskStatus: this will help to flip the status of a task between complete and in-progress (like true/false) ** -->
+
+<article>
+  <header>In-Progress</header>
+  <app-todo-list
+    icon="check_box_outline_blank"
+    [list]="(todo | async) ?? []"
+    (setTaskStatus)="setStatus($event, false)"
+  />
+</article>
